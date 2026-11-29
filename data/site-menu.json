@@ -118,7 +118,7 @@
         {
           "id": "m-today",
           "label": "오늘의 이벤트",
-          "href": "./today.html",
+          "href": "./events.html",
           "newTab": false,
           "header": true,
           "footer": true

@@ -370,7 +370,7 @@
    ===================================================================== */
 (function () {
   'use strict';
-  if (/today\.html$/.test(location.pathname) || !window.fetch) return;
+  if (/(today|events)\.html$/.test(location.pathname) || !window.fetch) return;
   var KEY = 'tf_evbar_closed';
   try { if (sessionStorage.getItem(KEY)) return; } catch (e) {}
   function esc(s) { return String(s == null ? '' : s).replace(/[&<>"']/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]; }); }

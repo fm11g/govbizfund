@@ -15,6 +15,7 @@
   <url><loc>https://todaypolicyfund.co.kr/notice.html</loc><changefreq>daily</changefreq></url>
   <url><loc>https://todaypolicyfund.co.kr/fund-info.html</loc><changefreq>daily</changefreq></url>
   <url><loc>https://todaypolicyfund.co.kr/privacy.html</loc><changefreq>monthly</changefreq></url>
+  <url><loc>https://todaypolicyfund.co.kr/events.html</loc><changefreq>daily</changefreq></url>
   <url><loc>https://todaypolicyfund.co.kr/funds-open.html</loc><changefreq>daily</changefreq></url>
   <!-- notice:start (관리자 페이지가 자동으로 관리하는 구간) -->
   <url><loc>https://todaypolicyfund.co.kr/notice-1.html</loc><lastmod>2026-11-19</lastmod></url>
