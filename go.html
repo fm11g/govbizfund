@@ -31,7 +31,7 @@
     <p>정책자금 정보로 이동하고 있습니다… <noscript><a href="./index.html#fundForm">바로 가기</a></noscript></p>
   </div>
 <script>
-/* 숏폼 공장 추적 링크: go.html?c=코드&ch=yt|ytc|ig|igc|igp  (c=today → 가장 최근 숏폼)
+/* 숏폼 공장 추적 링크: go.html?c=코드&ch=yt|ytc|ig|igc|igp[&to=lp|post]  (c=today → 가장 최근 숏폼)
    data/shorts.json 에서 코드의 목적지(마감 전 오늘의 랜딩 → 정보글 → 신청폼)를 찾아 코드 · 채널을 붙여 이동합니다.
    실제 유입 기록은 이동한 페이지의 js/site.js (TF_TRACK) 가 남깁니다. */
 (function () {
@@ -60,7 +60,10 @@
       var it = items[real];
       // 오늘의 랜딩이 마감 전이면 랜딩으로, 마감됐으면 정보글(없으면 신청폼)로
       var lpLive = it && it.lp && (!it.dl || Date.parse(it.dl) > Date.now());
-      go(lpLive ? './today.html' : (it && it.dest ? it.dest : './index.html#fundForm'), real);
+      // to=post → 정보글 고정 · to=lp → 랜딩(마감 뒤엔 정보글) · 없으면 자동(마감 전 랜딩 → 정보글)
+      var to = sp.get('to');
+      var post = it && it.dest ? it.dest : './index.html#fundForm';
+      go(to === 'post' ? post : lpLive ? './today.html' : post, real);
     })
     .catch(function () { clearTimeout(timer); go('./index.html#fundForm', code === 'today' ? '' : code); });
 })();

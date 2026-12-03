@@ -34,7 +34,8 @@
     var target = Date.parse(end);
     if (box && l.deadline) {
       box.hidden = false;
-      set('deadlineLabel', (l.deadlineLabel ? l.deadlineLabel + ' · ' : '') + kst(l.deadline) + ' 마감까지');
+      // 마감 문구에 이미 날짜·마감이 있으면 그대로, 없으면 실제 마감 시각을 붙임 (같은 말 두 번 방지)
+      set('deadlineLabel', l.deadlineLabel && /\d|마감/.test(l.deadlineLabel) ? l.deadlineLabel : (l.deadlineLabel ? l.deadlineLabel + ' · ' : '') + kst(l.deadline) + ' 마감까지');
     }
     var cells = { d: $('[data-cd="d"]'), h: $('[data-cd="h"]'), m: $('[data-cd="m"]'), s: $('[data-cd="s"]') };
     function tick() {
