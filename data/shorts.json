@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "updatedAt": "2026-11-19T03:00:00.000Z",
+  "updatedAt": "2026-12-04T07:12:42.906Z",
   "latest": "261119a1b2",
   "items": {
     "261119a1b2": {
@@ -9,6 +9,15 @@
       "yt": null,
       "ig": null,
       "at": "2026-11-19T03:00:00.000Z"
+    },
+    "2612039jt8": {
+      "title": "신시장진출지원자금 2026 수출기업글로벌화 자격·한도",
+      "dest": "./index.html#fundForm",
+      "yt": null,
+      "ig": null,
+      "at": null,
+      "lp": "./today.html?c=2612039jt8",
+      "dl": "2026-12-31T14:59:59.000Z"
     }
   }
 }
