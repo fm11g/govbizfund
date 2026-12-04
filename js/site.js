@@ -370,7 +370,7 @@
    ===================================================================== */
 (function () {
   'use strict';
-  if (/(today|events)\.html$/.test(location.pathname) || !window.fetch) return;
+  if (/(today|events)\.html$/.test(location.pathname) || window.TPF_LP || !window.fetch) return;
   var KEY = 'tf_evbar_closed';
   try { if (sessionStorage.getItem(KEY)) return; } catch (e) {}
   function esc(s) { return String(s == null ? '' : s).replace(/[&<>"']/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]; }); }
@@ -395,7 +395,7 @@
       document.head.appendChild(st);
       var bar = document.createElement('aside');
       bar.id = 'evBar'; bar.setAttribute('aria-label', '진행 중인 이벤트');
-      bar.innerHTML = '<a href="./today.html?c=' + encodeURIComponent(l.code) + '"><em>진행 중인 이벤트 · 마감까지</em><strong>' + esc(l.title || l.headline) + '</strong></a><span class="ev-cd" aria-live="off"></span><button type="button" aria-label="닫기">×</button>';
+      bar.innerHTML = '<a href="' + (/^[a-z0-9-]{3,60}$/.test(l.path || '') ? './' + l.path + '.html' : './today.html?c=' + encodeURIComponent(l.code)) + '"><em>진행 중인 이벤트 · 마감까지</em><strong>' + esc(l.title || l.headline) + '</strong></a><span class="ev-cd" aria-live="off"></span><button type="button" aria-label="닫기">×</button>';
       document.body.appendChild(bar);
       var cd = bar.querySelector('.ev-cd'), end = Date.parse(l.deadline);
       function tick() {

@@ -6,6 +6,7 @@
   'use strict';
   var FUND = { operating: '운전자금', facility: '시설자금', export: '수출자금', refinance: '대환대출', startup: '창업·기술자금' };
   function esc(s) { return String(s == null ? '' : s).replace(/[&<>"']/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]; }); }
+  function lpHref(l) { return /^[a-z0-9-]{3,60}$/.test(l.path || '') ? './' + l.path + '.html' : './today.html?c=' + encodeURIComponent(l.code); }
   function endOf(l) { return l.deadline || l.expiresAt || null; }
   function kst(iso) {
     var d = new Date(Date.parse(iso) + 9 * 3600e3);
@@ -24,7 +25,7 @@
       '<h3>' + esc(l.headline || l.title) + '</h3>' + (l.sub ? '<p class="ev-sub">' + esc(l.sub) + '</p>' : '') +
       (l.deadline ? '<div class="ev-cd"><small>마감까지</small><b data-left="' + esc(l.deadline) + '">' + left(Date.parse(l.deadline) - Date.now()) + '</b></div>' : '') + '</div>' +
       '<div class="ev-body"><dl class="ev-meta">' + row('공고', p.name) + row('기관', p.agency) + row('한도', p.amount) + row('혜택', l.benefit) + row('마감', l.deadline ? kst(l.deadline) : '상시 · 예산 소진 시') + '</dl>' +
-      '<a class="ev-go" href="./today.html?c=' + encodeURIComponent(l.code) + '">' + esc(l.cta || '자세히 보고 무료 확인') + '</a></div></article>';
+      '<a class="ev-go" href="' + lpHref(l) + '">' + esc(l.cta || '자세히 보고 무료 확인') + '</a></div></article>';
   }
   function render() {
     var now = Date.now();

@@ -1,6 +1,7 @@
 /* =====================================================================
    오늘의 랜딩 (today.html) — data/landings.json 의 숏폼별 랜딩을 같은 틀에 채웁니다.
      today.html?c=코드   그 숏폼의 랜딩      today.html   가장 최근 진행 중 랜딩
+     /{세부주소}.html     today.html 복사본 + window.TPF_LP=코드 (숏폼 공장에서 주소 지정 시)
    접수 마감(deadline · 없으면 노출 기한 expiresAt)까지 카운트다운하고, 0 이 되면 즉시 '마감' 화면으로 바뀝니다.
    글 · 공고 · 핵심 · 혜택 · 절차 · 사례(자금 종류별) · FAQ 가 랜딩마다 바뀝니다.
    ===================================================================== */
@@ -123,7 +124,8 @@
 
   function boot() {
     var sp; try { sp = new URLSearchParams(location.search); } catch (e) { sp = { get: function () { return null; } }; }
-    var code = String(sp.get('c') || '').toLowerCase();
+    // 세부 주소 페이지(/{주소}.html)는 window.TPF_LP 에 코드가 박혀 있음 (관리자가 today.html 을 복사해 생성)
+    var code = String(sp.get('c') || window.TPF_LP || '').toLowerCase();
     fetch('./data/landings.json?v=' + Math.floor(Date.now() / 6e4), { cache: 'no-store' })
       .then(function (r) { return r.ok ? r.json() : {}; })
       .catch(function () { return {}; })

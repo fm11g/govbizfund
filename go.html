@@ -63,7 +63,8 @@
       // to=post → 정보글 고정 · to=lp → 랜딩(마감 뒤엔 정보글) · 없으면 자동(마감 전 랜딩 → 정보글)
       var to = sp.get('to');
       var post = it && it.dest ? it.dest : './index.html#fundForm';
-      go(to === 'post' ? post : lpLive ? './today.html' : post, real);
+      var lp = it && /^\.\/[a-z0-9-]{3,60}\.html$/.test(it.lp || '') ? it.lp : './today.html'; // 세부 주소 랜딩이면 그 주소로
+      go(to === 'post' ? post : lpLive ? lp : post, real);
     })
     .catch(function () { clearTimeout(timer); go('./index.html#fundForm', code === 'today' ? '' : code); });
 })();
