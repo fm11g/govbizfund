@@ -1,7 +1,7 @@
 {
   "version": 1,
-  "nextId": 8,
-  "updatedAt": "2026-11-19T01:30:00.000Z",
+  "nextId": 9,
+  "updatedAt": "2026-12-04T07:12:36.589Z",
   "items": [
     {
       "id": 6,
@@ -68,6 +68,29 @@
       "updatedAt": "2026-11-19T01:30:00.000Z",
       "img": "./img/notice/202611/seed-fund-plan-2026.jpg",
       "link": "./notice-3.html"
+    },
+    {
+      "id": 8,
+      "board": "info",
+      "category": "지원사업 공고",
+      "eventStart": null,
+      "eventEnd": null,
+      "shortCode": "2612039jt8",
+      "slug": "notice-8",
+      "title": "신시장진출지원자금 2026 수출기업글로벌화 자격·한도",
+      "excerpt": "신시장진출지원자금(수출기업글로벌화) 2026년 자격, 정책자금 잔액 합산 한도 60억, 신청 방법과 12월 31일(예산 소진 시 조기 마감)을 정리했습니다. 수출 10만 달러 이상 제조사용.",
+      "date": "2026-12-04",
+      "thumb": "img/notice/202612/13c98776-5f83-416b-ba35-ca1165742feb.png",
+      "pinned": false,
+      "showOnMain": true,
+      "hidden": false,
+      "externalLink": null,
+      "openExternal": false,
+      "author": "숏폼 공장",
+      "createdAt": "2026-12-04T07:12:36.589Z",
+      "updatedAt": "2026-12-04T07:12:36.589Z",
+      "img": "./img/notice/202612/13c98776-5f83-416b-ba35-ca1165742feb.png",
+      "link": "./notice-8.html"
     },
     {
       "id": 7,
