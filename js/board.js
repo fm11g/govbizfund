@@ -17,6 +17,15 @@
     });
   }
   function dot(d) { return String(d || '').replace(/-/g, '.'); }
+  /* 순서: 관리자에서 정한 sort(작을수록 앞) — 없으면 최신 게시일 → 최신 번호 */
+  function order(list) {
+    var manual = list.length && list.every(function (n) { return typeof n.sort === 'number'; });
+    return list.slice().sort(function (a, b) {
+      if (manual && a.sort !== b.sort) return a.sort - b.sort;
+      if (a.date !== b.date) return String(b.date).localeCompare(String(a.date));
+      return (b.id || 0) - (a.id || 0);
+    });
+  }
   function boardOf(n) { return n.board === 'info' ? 'info' : 'notice'; }
   function linkOf(n) {
     var l = String(n.link || ('./' + n.slug + '.html'));
@@ -48,7 +57,7 @@
   function load() {
     if (cache) return cache;
     cache = (window.fetch ? fetch(URL_ + '?v=' + Date.now(), { cache: 'no-store' }).then(function (r) { return r.ok ? r.json() : null; }) : Promise.resolve(null))
-      .then(function (d) { return d && Array.isArray(d.items) ? d.items.filter(function (n) { return n && !n.hidden; }) : []; })
+      .then(function (d) { return d && Array.isArray(d.items) ? order(d.items.filter(function (n) { return n && !n.hidden; })) : []; })
       .catch(function () { return []; });
     return cache;
   }
