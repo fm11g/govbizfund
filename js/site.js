@@ -4,6 +4,7 @@
    · utm_source / utm_medium / 리퍼러로 채널 판정 (검색 · 유튜브 · 인스타 · 광고 …)
    · 숏폼에서 만든 정보글(body data-short-code)로 검색 유입되면 그 코드 + 채널 'seo'
    · 첫 유입 / 마지막 유입을 30일 보관 → 신청폼이 함께 저장 (leads.track_code · channel …)
+   · v38: 유입 유형(숏폼 · 검색 · 광고 · SNS …) · 신청한 페이지 · 보고 신청한 정책자금 · 방문 경로 (sql/07)
    ===================================================================== */
 (function () {
   'use strict';
@@ -67,6 +68,71 @@
   // 사이트 안에서 숏폼 정보글을 읽은 경우 — 유입 채널은 그대로, 코드만 보조로 기억
   if (pageCode) { try { sessionStorage.setItem('tf_viewed_code', pageCode); } catch (e) {} }
 
+  /* ── 페이지 종류 · 본 정책자금 · 방문 경로 (v38) ─────────────────────────── */
+  var BRAND_RE = /\s*[|·-]\s*오늘의 정책자금\s*$/;
+  function pageKind() {
+    var f = (location.pathname.split('/').pop() || 'index.html').toLowerCase();
+    if (window.TPF_LP || f === 'today.html' || /^landing-\d+\.html$/.test(f)) return 'landing';
+    if (/^(info|notice)-[a-z0-9-]+\.html$/.test(f) || pageCode || document.body.getAttribute('data-page') === 'notice') return 'info';
+    if (f === 'index.html' || f === '') return 'home';
+    if (/^fund-[a-z]+\.html$/.test(f) && f !== 'fund-info.html') return 'fund';
+    if (f === 'business.html') return 'fund';
+    if (f === 'funds-open.html') return 'funds-open';
+    if (f === 'events.html') return 'events';
+    if (f === 'fund-info.html') return 'info-list';
+    return 'other';
+  }
+  var KIND_KO = { landing: '오늘의 랜딩', info: '정책자금 정보 글', home: '메인', fund: '정책자금 종류', 'funds-open': '진행 중인 정책자금', events: '이벤트 목록', 'info-list': '정책자금 정보 목록', other: '기타' };
+  function pageTitle() {
+    var h = document.querySelector('h1');
+    var t = (document.title || '').replace(BRAND_RE, '').trim();
+    var k = pageKind();
+    if ((k === 'info' || k === 'landing') && h && h.textContent.trim().length > 3) t = h.textContent.trim();
+    return t.slice(0, 160);
+  }
+  function pageCodeNow() {
+    var c = String(window.TPF_LP || '').toLowerCase();
+    if (!CODE_RE.test(c) && pageKind() === 'landing') c = code;
+    if (!CODE_RE.test(c)) c = pageCode;
+    return CODE_RE.test(c) ? c : '';
+  }
+  function ss(k, v) { try { if (v === undefined) return JSON.parse(sessionStorage.getItem(k) || 'null'); sessionStorage.setItem(k, JSON.stringify(v)); } catch (e) { return null; } }
+  /** 이 페이지를 방문 경로 · 본 정책자금에 기록 (랜딩은 제목이 늦게 바뀌므로 다시 기록) */
+  function remember() {
+    var k = pageKind(), entry = { p: path.slice(0, 120), t: pageTitle(), k: k, c: pageCodeNow() || null, at: new Date().toISOString().slice(0, 19) };
+    var j = ss('tf_journey') || [];
+    if (j.length && j[j.length - 1].p === entry.p) j[j.length - 1] = entry; else j.push(entry);
+    ss('tf_journey', j.slice(-12));
+    if (k === 'landing' || k === 'info' || k === 'fund') ss('tf_policy', { title: entry.t, code: entry.c, url: location.pathname.slice(0, 200), kind: k });
+  }
+  remember();
+  window.addEventListener('load', function () { setTimeout(remember, 1200); });
+
+  /** 유입 유형 · 자세히 (숏폼 / 검색 / 광고 / SNS / 블로그 / 다른 사이트 / 직접) */
+  var CH_KO = { yt: '유튜브 쇼츠 · 설명 링크', ytc: '유튜브 쇼츠 · 고정 댓글', ytd: '유튜브 쇼츠', ig: '인스타 릴스 · 캡션', igc: '인스타 릴스 · 첫 댓글', igp: '인스타 프로필 링크', igs: '인스타 스토리' };
+  function engine(ref) {
+    var h = host(ref || '');
+    if (/google\./.test(h)) return '구글 검색';
+    if (/naver\.com/.test(h)) return '네이버 검색';
+    if (/daum\.net/.test(h)) return '다음 검색';
+    if (/bing\.com/.test(h)) return 'Bing 검색';
+    if (/zum\.com/.test(h)) return '줌 검색';
+    return h ? h + ' 검색' : '검색(앱 · 리퍼러 없음)';
+  }
+  function entryOf(t) {
+    if (!t || !t.channel) return { type: 'direct', detail: '직접 방문' };
+    var ch = t.channel, sub = t.ch || '';
+    if (CH_KO[sub] || ((ch === 'youtube' || ch === 'instagram') && t.code)) return { type: 'shorts', detail: CH_KO[sub] || (ch === 'youtube' ? '유튜브 쇼츠' : '인스타 릴스') };
+    if (ch === 'factory') return { type: 'shorts', detail: '숏폼 링크' };
+    if (ch === 'seo') return { type: 'seo', detail: engine(t.ref) };
+    if (ch === 'ads') return { type: 'ads', detail: '광고 · ' + (t.source || '') + (t.medium ? '/' + t.medium : '') };
+    if (ch === 'youtube' || ch === 'instagram' || ch === 'facebook' || ch === 'kakao') return { type: 'social', detail: { youtube: '유튜브', instagram: '인스타그램', facebook: '페이스북 · 스레드', kakao: '카카오' }[ch] + (t.source ? ' · ' + t.source : '') };
+    if (ch === 'blog') return { type: 'blog', detail: '블로그 · ' + (host(t.ref || '') || t.source || '') };
+    if (ch === 'email') return { type: 'referral', detail: '이메일' };
+    if (ch === 'direct') return { type: 'direct', detail: '직접 방문' };
+    return { type: 'referral', detail: '다른 사이트 · ' + (host(t.ref || '') || t.source || '') };
+  }
+
   function strip(t) { if (!t) return {}; var o = {}; for (var k in t) if (k !== 'ts' && t[k] != null) o[k] = t[k]; return o; }
   window.TF_TRACK = {
     payload: function () {
@@ -74,10 +140,23 @@
       try { viewed = sessionStorage.getItem('tf_viewed_code') || ''; } catch (e) {}
       var tc = (l && l.code) || (f && f.code) || (CODE_RE.test(viewed) ? viewed : '') || null;
       var ch = (l && l.code ? l.channel : null) || (f && f.code ? f.channel : null) || (l && l.channel) || (tc ? 'blog' : 'direct');
+      // 유입: 신청을 만든 터치(숏폼 코드가 있는 마지막 → 첫 → 마지막) 기준
+      var at = (l && l.code) ? l : (f && f.code) ? f : (l || f);
+      var en = entryOf(at);
+      if (en.type === 'direct' && tc && CODE_RE.test(viewed)) en = { type: 'direct', detail: '직접 방문 · 숏폼 정보글 열람' };
+      remember();
+      var k = pageKind(), pol = null;
+      if (k === 'landing' || k === 'info' || k === 'fund') pol = { title: pageTitle(), code: pageCodeNow() || null, url: location.pathname.slice(0, 200), kind: k };
+      else pol = ss('tf_policy');
       return {
         track_code: tc, channel: ch,
         landing_page: String((f && f.landing) || path).slice(0, 300),
-        first_touch: strip(f), last_touch: strip(l)
+        first_touch: strip(f), last_touch: strip(l),
+        entry_type: en.type, entry_detail: String(en.detail || '').slice(0, 120), entry_page: String((at && at.landing) || path).slice(0, 200),
+        form_page: path.slice(0, 200), form_page_title: pageTitle(), form_page_kind: KIND_KO[k] || k,
+        policy_title: pol ? String(pol.title || '').slice(0, 200) : null, policy_code: pol && pol.code ? pol.code : null,
+        policy_url: pol ? String(pol.url || '').slice(0, 200) : null, policy_kind: pol ? (KIND_KO[pol.kind] || pol.kind) : null,
+        journey: (ss('tf_journey') || []).slice(-12)
       };
     }
   };

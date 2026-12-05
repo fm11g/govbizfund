@@ -1,0 +1,59 @@
+<!doctype html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+  <title>오늘의 정책자금</title>
+  <meta name="robots" content="noindex, nofollow" />
+  <meta name="referrer" content="no-referrer-when-downgrade" />
+  <link rel="icon" type="image/svg+xml" href="/img/favicon.svg" />
+  <script>
+  /* 짧은 링크 (숏폼 공장 v48): /{글자}/{코드}[/n]  →  /go.html?c=코드&ch=…&to=…
+     글자: y 유튜브 설명 · c 유튜브 고정 댓글 · g 인스타 캡션 · i 인스타 첫 댓글 · p 인스타 프로필
+     /n = 정보글 고정 · 없으면 랜딩(마감 뒤엔 정보글).  GitHub Pages 는 없는 주소를 이 404.html 로 보여 주므로 코드마다 파일을 만들 필요가 없음 */
+  (function () {
+    var m = /^\/([ycgip])\/([a-z0-9]{4,24})(\/n)?\/?$/i.exec(location.pathname) || /^\/(p)\/?$/i.exec(location.pathname);
+    if (!m) return;
+    var CH = { y: ['yt', 'youtube', 'shorts_description'], c: ['ytc', 'youtube', 'shorts_comment'], g: ['ig', 'instagram', 'reels_caption'], i: ['igc', 'instagram', 'reels_comment'], p: ['igp', 'instagram', 'profile'] };
+    var k = CH[m[1].toLowerCase()];
+    var code = (m[2] || 'today').toLowerCase();
+    var to = m[3] ? 'post' : (k[0] === 'igp' ? '' : 'lp');
+    var q = 'c=' + encodeURIComponent(code) + '&ch=' + k[0] + (to ? '&to=' + to : '') + '&utm_source=' + k[1] + '&utm_medium=' + k[2] + '&utm_campaign=' + encodeURIComponent(code) + (to ? '&utm_content=' + to : '');
+    document.documentElement.setAttribute('data-short', '1');
+    location.replace('/go.html?' + q);
+  })();
+  </script>
+  <style>
+    #nfPage { margin: 0; min-height: 100vh; display: grid; place-items: center; background: linear-gradient(160deg, #0b7a70, #12a08f); color: #fff;
+      font-family: 'Pretendard Variable', Pretendard, -apple-system, BlinkMacSystemFont, 'Apple SD Gothic Neo', 'Malgun Gothic', sans-serif; }
+    #nfPage .nf-box { text-align: center; padding: 32px 24px; max-width: 420px; }
+    #nfPage .nf-logo { font-size: 20px; font-weight: 800; letter-spacing: -0.02em; margin: 0 0 18px; }
+    #nfPage h1 { font-size: 22px; margin: 0 0 10px; letter-spacing: -0.02em; }
+    #nfPage p { margin: 0 0 22px; font-size: 15px; opacity: .9; line-height: 1.6; }
+    #nfPage .nf-btns { display: flex; gap: 8px; justify-content: center; flex-wrap: wrap; }
+    #nfPage a { display: inline-block; padding: 12px 18px; border-radius: 999px; font-weight: 700; text-decoration: none; }
+    #nfPage .nf-pri { background: #fff; color: #0b6b62; }
+    #nfPage .nf-sec { border: 1px solid rgba(255,255,255,.6); color: #fff; }
+    #nfPage .nf-spin { width: 34px; height: 34px; margin: 0 auto 16px; border-radius: 50%; border: 3px solid rgba(255,255,255,.3); border-top-color: #fff; animation: nfSpin .8s linear infinite; display: none; }
+    html[data-short] #nfPage .nf-spin { display: block; }
+    html[data-short] #nfPage .nf-miss { display: none; }
+    @keyframes nfSpin { to { transform: rotate(360deg); } }
+    @media (prefers-reduced-motion: reduce) { #nfPage .nf-spin { animation: none; } }
+  </style>
+</head>
+<body id="nfPage">
+  <div class="nf-box">
+    <p class="nf-logo">오늘의 정책자금</p>
+    <div class="nf-spin" aria-hidden="true"></div>
+    <div class="nf-miss">
+      <h1>페이지를 찾을 수 없습니다</h1>
+      <p>주소가 바뀌었거나 마감된 공고일 수 있습니다.<br />진행 중인 정책자금과 무료 진단은 아래에서 확인하세요.</p>
+      <div class="nf-btns">
+        <a class="nf-pri" href="/index.html#fundForm">무료 자금 진단</a>
+        <a class="nf-sec" href="/funds-open.html">진행 중인 정책자금</a>
+        <a class="nf-sec" href="/fund-info.html">정책자금 정보</a>
+      </div>
+    </div>
+  </div>
+</body>
+</html>

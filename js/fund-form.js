@@ -140,17 +140,27 @@
       btn.textContent = '접수 중입니다…';
       note.textContent = '';
 
-      fetch(SB.url.replace(/\/$/, '') + '/rest/v1/' + (SB.table || 'fund_requests'), {
-        method: 'POST',
-        headers: {
-          'Content-Type': 'application/json',
-          apikey: SB.anonKey,
-          Prefer: 'return=minimal'
-        },
-        body: JSON.stringify(payload)
-      })
+      // v38 유입 · 정책자금 기록 칸(sql/07) — DB 에 아직 칸이 없으면 그 칸만 빼고 한 번 더 보냄 (신청은 절대 놓치지 않게)
+      var EXTRA = ['entry_type', 'entry_detail', 'entry_page', 'form_page', 'form_page_title', 'form_page_kind', 'policy_title', 'policy_code', 'policy_url', 'policy_kind', 'journey'];
+      function send(body) {
+        return fetch(SB.url.replace(/\/$/, '') + '/rest/v1/' + (SB.table || 'fund_requests'), {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json', apikey: SB.anonKey, Prefer: 'return=minimal' },
+          body: JSON.stringify(body)
+        });
+      }
+      send(payload)
         .then(function (r) {
-          if (!r.ok) return r.text().then(function (t) { throw new Error(t || String(r.status)); });
+          if (r.ok) return r;
+          return r.text().then(function (t) {
+            if (/PGRST204|column|schema cache/i.test(t)) {
+              var lite = {}; for (var pk in payload) if (EXTRA.indexOf(pk) < 0) lite[pk] = payload[pk];
+              return send(lite).then(function (r2) { if (!r2.ok) return r2.text().then(function (t2) { throw new Error(t2 || String(r2.status)); }); return r2; });
+            }
+            throw new Error(t || String(r.status));
+          });
+        })
+        .then(function () {
           try { if (window.gtag) gtag('event', 'generate_lead', { form: 'fund_diagnosis' }); } catch (e1) {}
           try { if (window.fbq) fbq('track', 'Lead'); } catch (e2) {}
           try { if (window.karrotPixel) karrotPixel.track('SubmitApplication'); } catch (e3) {}
