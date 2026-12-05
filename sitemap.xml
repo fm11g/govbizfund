@@ -18,12 +18,13 @@
   <url><loc>https://todaypolicyfund.co.kr/events.html</loc><changefreq>daily</changefreq></url>
   <url><loc>https://todaypolicyfund.co.kr/funds-open.html</loc><changefreq>daily</changefreq></url>
   <!-- notice:start (관리자 페이지가 자동으로 관리하는 구간) -->
-  <url><loc>https://todaypolicyfund.co.kr/notice-6.html</loc><lastmod>2026-11-19</lastmod></url>
-  <url><loc>https://todaypolicyfund.co.kr/notice-1.html</loc><lastmod>2026-11-19</lastmod></url>
-  <url><loc>https://todaypolicyfund.co.kr/notice-3.html</loc><lastmod>2026-11-19</lastmod></url>
+  <url><loc>https://todaypolicyfund.co.kr/info-1.html</loc><lastmod>2026-12-05</lastmod></url>
   <url><loc>https://todaypolicyfund.co.kr/notice-8.html</loc><lastmod>2026-12-04</lastmod></url>
   <url><loc>https://todaypolicyfund.co.kr/notice-7.html</loc><lastmod>2026-11-19</lastmod></url>
+  <url><loc>https://todaypolicyfund.co.kr/notice-6.html</loc><lastmod>2026-11-19</lastmod></url>
   <url><loc>https://todaypolicyfund.co.kr/notice-2.html</loc><lastmod>2026-11-19</lastmod></url>
+  <url><loc>https://todaypolicyfund.co.kr/notice-1.html</loc><lastmod>2026-11-19</lastmod></url>
+  <url><loc>https://todaypolicyfund.co.kr/notice-3.html</loc><lastmod>2026-11-19</lastmod></url>
   <url><loc>https://todaypolicyfund.co.kr/notice-4.html</loc><lastmod>2026-11-19</lastmod></url>
   <url><loc>https://todaypolicyfund.co.kr/notice-5.html</loc><lastmod>2026-11-19</lastmod></url>
   <!-- notice:end -->
