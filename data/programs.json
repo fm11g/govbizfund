@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "updatedAt": "2026-12-05T07:36:12.262Z",
+  "updatedAt": "2026-12-05T23:36:26.303Z",
   "items": [
     {
       "id": "p-mxa3mdwmsnf4",
@@ -17,10 +17,10 @@
       "deadline": "2026-12-07T14:59:59.000Z",
       "until": null,
       "landing": "./landing-1.html",
-      "post": null,
+      "post": "./info-1.html",
       "hidden": false,
       "source": "factory",
-      "updatedAt": "2026-12-05T07:36:12.262Z"
+      "updatedAt": "2026-12-05T23:36:26.303Z"
     },
     {
       "id": "p-mx8ncboefezw",
