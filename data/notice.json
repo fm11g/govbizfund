@@ -1,7 +1,7 @@
 {
   "version": 1,
   "nextId": 11,
-  "updatedAt": "2026-12-08T08:58:48.205Z",
+  "updatedAt": "2026-12-08T08:59:38.715Z",
   "items": [
     {
       "id": 10,
@@ -14,7 +14,7 @@
       "title": "긴급경영안정자금 2026 신청 5년3회·25억 제한 예외",
       "excerpt": "중진공 긴급경영안정자금은 정책자금 5년 3회·운전자금 누적 25억 제한의 예외입니다. 대상, 한도, 금리, 12월 31일 마감 일정을 중소기업 대표님 기준으로 정리했습니다.",
       "date": "2026-12-08",
-      "thumb": "img/notice/202612/ca716a25-5743-460f-831e-0fd31c3b6130.png",
+      "thumb": "img/notice/202612/fe3f9725-4b19-42fc-8f5f-3708231bcb84.png",
       "pinned": false,
       "showOnMain": true,
       "hidden": false,
@@ -22,8 +22,8 @@
       "openExternal": false,
       "author": "숏폼 공장",
       "createdAt": "2026-12-08T08:58:48.205Z",
-      "updatedAt": "2026-12-08T08:58:48.205Z",
-      "img": "./img/notice/202612/ca716a25-5743-460f-831e-0fd31c3b6130.png",
+      "updatedAt": "2026-12-08T08:59:38.715Z",
+      "img": "./img/notice/202612/fe3f9725-4b19-42fc-8f5f-3708231bcb84.png",
       "link": "./info-2.html",
       "sort": -2
     },
