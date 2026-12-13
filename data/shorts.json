@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "updatedAt": "2026-12-08T09:00:46.853Z",
+  "updatedAt": "2026-12-13T12:46:26.377Z",
   "latest": "261119a1b2",
   "items": {
     "261119a1b2": {
@@ -35,6 +35,15 @@
       "ig": null,
       "at": null,
       "lp": "./landing-2.html",
+      "dl": "2026-12-31T14:59:59.000Z"
+    },
+    "26121221zz": {
+      "title": "긴급경영안정자금, 우리 회사도 대상일까? 5가지 체크",
+      "dest": "./index.html#fundForm",
+      "yt": null,
+      "ig": null,
+      "at": null,
+      "lp": "./landing-3.html",
       "dl": "2026-12-31T14:59:59.000Z"
     }
   }
