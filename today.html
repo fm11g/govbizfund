@@ -102,66 +102,97 @@
   </div>
 </section>
 
-<section id="lpInfo" data-lp-live aria-label="공고 한눈에 보기">
+<section id="lpWho" data-lp-live aria-label="이런 대표님을 위한 자금" hidden>
   <style>
-    #lpInfo{padding:clamp(64px,8vw,100px) 20px;background:#fff;container-type:inline-size;font-family:Pretendard,"Noto Sans KR",sans-serif;color:#0b1220}
-    #lpInfo .li-in{max-width:1180px;margin:0 auto;display:grid;grid-template-columns:1.1fr 1fr;gap:clamp(24px,4cqi,48px);align-items:start}
-    #lpInfo small{color:#0b7a70;font-weight:800;letter-spacing:.14em;font-size:14px}
-    #lpInfo h2{margin-top:10px;font-size:clamp(26px,3.4cqi,36px);font-weight:900;letter-spacing:-1px;line-height:1.3;word-break:keep-all}
-    #lpInfo .li-card{margin-top:24px;border-radius:22px;border:1px solid #e3eaf0;overflow:hidden}
-    #lpInfo .li-card dl{display:grid}
-    #lpInfo .li-card div{display:grid;grid-template-columns:120px 1fr;border-bottom:1px solid #eef1f5}
-    #lpInfo .li-card div:last-child{border-bottom:0}
-    #lpInfo .li-card dt{padding:16px 18px;background:#f5f8fb;font-weight:800;color:#475467;font-size:14.5px}
-    #lpInfo .li-card dd{margin:0;padding:16px 18px;font-weight:600;line-height:1.6;font-size:15.5px;word-break:keep-all}
-    #lpInfo .li-card dd ul{display:grid;gap:4px;padding-left:18px;list-style:disc}
-    #lpInfo .li-card dd a{color:#0b7a70;text-decoration:underline}
-    #lpInfo .li-points{display:grid;gap:12px;margin-top:24px}
-    #lpInfo .li-points li{display:flex;gap:14px;align-items:flex-start;padding:18px 20px;border-radius:18px;background:linear-gradient(135deg,#0b7a70,#13b5a3);color:#fff;font-weight:700;font-size:16px;line-height:1.55;word-break:keep-all}
-    #lpInfo .li-points li span{flex:0 0 30px;height:30px;border-radius:50%;background:#fff;color:#0b7a70;display:grid;place-items:center;font-weight:900;font-size:14px}
-    #lpInfo [hidden]{display:none !important}
-    @container (max-width:860px){#lpInfo .li-in{grid-template-columns:1fr}#lpInfo .li-card div{grid-template-columns:96px 1fr}}
+    #lpWho{padding:clamp(64px,8vw,100px) 20px;background:#fff;container-type:inline-size;font-family:Pretendard,"Noto Sans KR",sans-serif;color:#0b1220}
+    #lpWho[hidden],#lpWho [hidden]{display:none !important}
+    #lpWho .lw-in{max-width:1180px;margin:0 auto}
+    #lpWho small{color:#0b7a70;font-weight:800;letter-spacing:.14em;font-size:14px}
+    #lpWho h2{margin-top:10px;font-size:clamp(26px,3.4cqi,36px);font-weight:900;letter-spacing:-1px;line-height:1.3;word-break:keep-all}
+    #lpWho .lw-ideal{margin-top:16px;display:inline-block;padding:14px 18px;border-radius:14px;background:#e9f8f5;color:#0b5d55;font-weight:800;font-size:clamp(16px,1.9cqi,19px);line-height:1.55;word-break:keep-all}
+    #lpWho .lw-pains{margin-top:26px;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;list-style:none;padding:0}
+    #lpWho .lw-pains li{position:relative;padding:24px 22px 22px;border-radius:20px;background:#f5f8fb;border:1px solid #e3eaf0;font-weight:700;font-size:16.5px;line-height:1.6;word-break:keep-all}
+    #lpWho .lw-pains li::before{content:"“";display:block;font-size:40px;line-height:.8;color:#13b5a3;font-weight:900}
+    #lpWho .lw-sq{margin-top:22px;display:flex;gap:14px;align-items:flex-start;padding:20px 22px;border-radius:18px;background:#fff6f2;border:1px solid #ffd9cc;color:#7a2e14;font-weight:700;line-height:1.6;word-break:keep-all}
+    #lpWho .lw-sq b{flex:0 0 auto;padding:4px 10px;border-radius:999px;background:#ff6b4a;color:#fff;font-size:12.5px}
+    @container (max-width:860px){#lpWho .lw-pains{grid-template-columns:1fr}}
   </style>
-  <div class="li-in">
-    <div>
-      <small>PROGRAM</small>
-      <h2 data-lp="programName">공고 한눈에 보기</h2>
-      <div class="li-card"><dl data-lp-program></dl></div>
-    </div>
-    <div data-lp-points-wrap>
-      <small>KEY POINT</small>
-      <h2>꼭 알아야 할 핵심</h2>
-      <ol class="li-points" data-lp-points></ol>
+  <div class="lw-in">
+    <small>FOR YOU</small>
+    <h2>이런 대표님을 위한 자금입니다</h2>
+    <p class="lw-ideal" data-lp="ideal"></p>
+    <ul class="lw-pains" data-lp-pains></ul>
+    <p class="lw-sq" data-lp-sq hidden><b>그대로 두면</b><span data-lp="statusQuo"></span></p>
+  </div>
+</section>
+
+<section id="lpBenefit" data-lp-live aria-label="무료 자금 진단 제안">
+  <style>
+    #lpBenefit{padding:clamp(64px,8vw,100px) 20px;background:#f5f8fb;container-type:inline-size;font-family:Pretendard,"Noto Sans KR",sans-serif;color:#0b1220}
+    #lpBenefit[hidden],#lpBenefit [hidden]{display:none !important}
+    #lpBenefit .lb-in{max-width:1180px;margin:0 auto}
+    #lpBenefit small{color:#0b7a70;font-weight:800;letter-spacing:.14em;font-size:14px}
+    #lpBenefit h2{margin-top:10px;font-size:clamp(26px,3.4cqi,36px);font-weight:900;letter-spacing:-1px;line-height:1.3;word-break:keep-all}
+    #lpBenefit .lb-grid{margin-top:28px;display:grid;grid-template-columns:1fr 1.15fr;gap:22px;align-items:start}
+    #lpBenefit .lb-offer{border-radius:24px;padding:30px;background:linear-gradient(150deg,#0b7a70,#13b5a3);color:#fff}
+    #lpBenefit .lb-offer em{font-style:normal;font-size:13.5px;font-weight:800;color:#bff5ec;letter-spacing:.06em}
+    #lpBenefit .lb-price{display:block;margin-top:8px;font-size:clamp(34px,4.6cqi,48px);font-weight:900;letter-spacing:-1px;line-height:1.1}
+    #lpBenefit .lb-offer strong{display:block;margin-top:10px;font-size:clamp(19px,2.4cqi,24px);font-weight:900;line-height:1.4;word-break:keep-all}
+    #lpBenefit .lb-offer ul{margin-top:18px;display:grid;gap:8px;list-style:none;padding:0}
+    #lpBenefit .lb-offer li{padding:12px 14px;border-radius:12px;background:rgba(255,255,255,.14);font-weight:700;line-height:1.5}
+    #lpBenefit .lb-offer li::before{content:"✓ ";color:#bff5ec}
+    #lpBenefit .lb-btn{margin-top:20px;display:flex;justify-content:center;align-items:center;height:58px;border-radius:14px;background:#fff;color:#0b7a70;font-weight:900;font-size:17px}
+    #lpBenefit .lb-btn::after{content:" →"}
+    #lpBenefit .lb-side{display:grid;gap:12px}
+    #lpBenefit .lb-tag{display:flex;gap:12px;align-items:flex-start;padding:18px 20px;border-radius:18px;background:#fff;border:1px solid #e3eaf0;font-weight:700;line-height:1.55;word-break:keep-all}
+    #lpBenefit .lb-tag b{flex:0 0 auto;min-width:64px;text-align:center;padding:5px 10px;border-radius:999px;background:#e9f8f5;color:#0b7a70;font-size:12.5px;font-weight:900}
+    #lpBenefit .lb-tag.warn b{background:#fff0eb;color:#d9480f}
+    #lpBenefit .lb-steps{display:grid;gap:10px;counter-reset:st;list-style:none;padding:0;margin-top:4px}
+    #lpBenefit .lb-steps li{counter-increment:st;display:flex;gap:14px;align-items:center;padding:16px 20px;border-radius:16px;background:#fff;border:1px solid #e3eaf0;font-weight:700;font-size:15.5px;line-height:1.5;word-break:keep-all}
+    #lpBenefit .lb-steps li::before{content:"STEP " counter(st);flex:0 0 auto;font-size:12px;font-weight:900;color:#0b7a70;background:#e9f8f5;padding:6px 10px;border-radius:999px}
+    @container (max-width:860px){#lpBenefit .lb-grid{grid-template-columns:1fr}}
+  </style>
+  <div class="lb-in">
+    <small>OFFER</small>
+    <h2 data-lp="title">신청하면 이렇게 도와드립니다</h2>
+    <div class="lb-grid">
+      <div class="lb-offer">
+        <em>대표님이 내는 비용</em>
+        <span class="lb-price" data-lp="price" hidden></span>
+        <strong data-lp="benefit"></strong>
+        <ul data-lp-benefits></ul>
+        <a class="lb-btn" href="#fundForm" data-lp="offerCta">내 조건 무료 확인</a>
+      </div>
+      <div class="lb-side">
+        <p class="lb-tag" data-lp-row="guarantee" hidden><b>부담 없음</b><span data-lp="guarantee"></span></p>
+        <p class="lb-tag" data-lp-row="limit" hidden><b>대상</b><span data-lp="limit"></span></p>
+        <p class="lb-tag warn" data-lp-row="offerDeadline" hidden><b>마감</b><span data-lp="offerDeadline"></span></p>
+        <ol class="lb-steps" data-lp-steps></ol>
+      </div>
     </div>
   </div>
 </section>
 
-<section id="lpBenefit" data-lp-live aria-label="이벤트 혜택과 진행 절차">
+<section id="lpWhy" data-lp-live aria-label="다른 방법과 다른 점" hidden>
   <style>
-    #lpBenefit{padding:clamp(64px,8vw,100px) 20px;background:#f5f8fb;container-type:inline-size;font-family:Pretendard,"Noto Sans KR",sans-serif;color:#0b1220}
-    #lpBenefit[hidden]{display:none}
-    #lpBenefit .lb-in{max-width:1180px;margin:0 auto}
-    #lpBenefit small{color:#0b7a70;font-weight:800;letter-spacing:.14em;font-size:14px}
-    #lpBenefit h2{margin-top:10px;font-size:clamp(26px,3.4cqi,36px);font-weight:900;letter-spacing:-1px;line-height:1.3;word-break:keep-all}
-    #lpBenefit .lb-grid{margin-top:28px;display:grid;grid-template-columns:1fr 1.2fr;gap:22px}
-    #lpBenefit .lb-offer{border-radius:24px;padding:30px;background:linear-gradient(150deg,#0b7a70,#13b5a3);color:#fff}
-    #lpBenefit .lb-offer em{font-style:normal;font-size:13.5px;font-weight:800;color:#bff5ec;letter-spacing:.06em}
-    #lpBenefit .lb-offer strong{display:block;margin-top:10px;font-size:clamp(22px,2.8cqi,30px);font-weight:900;line-height:1.35;word-break:keep-all}
-    #lpBenefit .lb-offer ul{margin-top:18px;display:grid;gap:8px}
-    #lpBenefit .lb-offer li{padding:12px 14px;border-radius:12px;background:rgba(255,255,255,.14);font-weight:700;line-height:1.5}
-    #lpBenefit .lb-offer li::before{content:"✓ ";color:#bff5ec}
-    #lpBenefit .lb-steps{display:grid;gap:12px;counter-reset:st}
-    #lpBenefit .lb-steps li{counter-increment:st;display:flex;gap:16px;align-items:center;padding:20px 22px;border-radius:18px;background:#fff;border:1px solid #e3eaf0;font-weight:700;font-size:16px;line-height:1.5;word-break:keep-all}
-    #lpBenefit .lb-steps li::before{content:"STEP " counter(st);flex:0 0 auto;font-size:12.5px;font-weight:900;color:#0b7a70;background:#e9f8f5;padding:6px 10px;border-radius:999px}
-    @container (max-width:860px){#lpBenefit .lb-grid{grid-template-columns:1fr}}
+    #lpWhy{padding:clamp(64px,8vw,100px) 20px;background:#0b1f2a;color:#fff;container-type:inline-size;font-family:Pretendard,"Noto Sans KR",sans-serif}
+    #lpWhy[hidden],#lpWhy [hidden]{display:none !important}
+    #lpWhy .ly-in{max-width:1180px;margin:0 auto}
+    #lpWhy small{color:#5eead4;font-weight:800;letter-spacing:.14em;font-size:14px}
+    #lpWhy h2{margin-top:10px;font-size:clamp(26px,3.4cqi,36px);font-weight:900;letter-spacing:-1px;line-height:1.3;word-break:keep-all}
+    #lpWhy .ly-voice{margin-top:24px;display:flex;flex-wrap:wrap;gap:12px;list-style:none;padding:0}
+    #lpWhy .ly-voice li{position:relative;padding:14px 18px;border-radius:18px 18px 18px 4px;background:rgba(255,255,255,.1);border:1px solid rgba(255,255,255,.18);font-weight:700;font-size:15.5px;line-height:1.5;word-break:keep-all}
+    #lpWhy .ly-note{margin-top:10px;font-size:12.5px;color:rgba(255,255,255,.55)}
+    #lpWhy .ly-usp{margin-top:30px;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;list-style:none;padding:0;counter-reset:u}
+    #lpWhy .ly-usp li{counter-increment:u;padding:24px 22px;border-radius:20px;background:#fff;color:#0b1220;font-weight:700;font-size:16px;line-height:1.6;word-break:keep-all}
+    #lpWhy .ly-usp li::before{content:"0" counter(u);display:block;margin-bottom:8px;font-size:14px;font-weight:900;color:#13b5a3}
+    @container (max-width:860px){#lpWhy .ly-usp{grid-template-columns:1fr}}
   </style>
-  <div class="lb-in">
-    <small>EVENT</small>
-    <h2 data-lp="title">이벤트 혜택</h2>
-    <div class="lb-grid">
-      <div class="lb-offer"><em>신청하면 받는 혜택</em><strong data-lp="benefit"></strong><ul data-lp-benefits></ul></div>
-      <ol class="lb-steps" data-lp-steps></ol>
-    </div>
+  <div class="ly-in">
+    <small>WHY US</small>
+    <h2>대표님들이 자주 하시는 말,<br>그래서 이렇게 다릅니다</h2>
+    <div data-lp-voice-wrap hidden><ul class="ly-voice" data-lp-voice></ul><p class="ly-note">상담에서 자주 듣는 고민을 정리한 문장입니다.</p></div>
+    <ol class="ly-usp" data-lp-usp></ol>
   </div>
 </section>
 
@@ -218,6 +249,71 @@
   </div>
 </section>
 
+<section id="lpInfo" data-lp-live aria-label="공고 한눈에 보기">
+  <style>
+    #lpInfo{padding:clamp(64px,8vw,100px) 20px;background:#f5f8fb;container-type:inline-size;font-family:Pretendard,"Noto Sans KR",sans-serif;color:#0b1220}
+    #lpInfo [hidden]{display:none !important}
+    #lpInfo .li-in{max-width:1180px;margin:0 auto;display:grid;grid-template-columns:1.1fr 1fr;gap:clamp(24px,4cqi,48px);align-items:start}
+    #lpInfo small{color:#0b7a70;font-weight:800;letter-spacing:.14em;font-size:14px}
+    #lpInfo h2{margin-top:10px;font-size:clamp(26px,3.4cqi,36px);font-weight:900;letter-spacing:-1px;line-height:1.3;word-break:keep-all}
+    #lpInfo .li-one{margin-top:12px;font-size:clamp(16px,1.9cqi,19px);font-weight:700;color:#0b5d55;line-height:1.6;word-break:keep-all}
+    #lpInfo .li-card{margin-top:24px;border-radius:22px;border:1px solid #e3eaf0;overflow:hidden;background:#fff}
+    #lpInfo .li-card dl{display:grid}
+    #lpInfo .li-card div{display:grid;grid-template-columns:120px 1fr;border-bottom:1px solid #eef1f5}
+    #lpInfo .li-card div:last-child{border-bottom:0}
+    #lpInfo .li-card dt{padding:16px 18px;background:#f5f8fb;font-weight:800;color:#475467;font-size:14.5px}
+    #lpInfo .li-card dd{margin:0;padding:16px 18px;font-weight:600;line-height:1.6;font-size:15.5px;word-break:keep-all}
+    #lpInfo .li-card dd ul{display:grid;gap:4px;padding-left:18px;list-style:disc}
+    #lpInfo .li-card dd a{color:#0b7a70;text-decoration:underline}
+    #lpInfo h3{margin-top:26px;font-size:18px;font-weight:900}
+    #lpInfo h3:first-child{margin-top:0}
+    #lpInfo [data-lp-block]{margin-bottom:26px}
+    #lpInfo .li-list{margin-top:12px;display:grid;gap:8px;list-style:none;padding:0}
+    #lpInfo .li-list li{padding:13px 16px;border-radius:14px;background:#fff;border:1px solid #e3eaf0;font-weight:600;line-height:1.55;word-break:keep-all}
+    #lpInfo .li-list li::before{content:"✓ ";color:#13b5a3;font-weight:900}
+    #lpInfo ol.li-list{counter-reset:h}
+    #lpInfo ol.li-list li{counter-increment:h}
+    #lpInfo ol.li-list li::before{content:counter(h) ". ";color:#0b7a70}
+    #lpInfo .li-prov{margin-top:12px;padding:18px 20px;border-radius:16px;background:#0b1f2a;color:#fff;font-weight:600;line-height:1.65;word-break:keep-all}
+    #lpInfo .li-ev{margin-top:12px;display:grid;gap:8px;list-style:none;padding:0}
+    #lpInfo .li-ev li{padding:12px 14px;border-left:4px solid #13b5a3;background:#fff;border-radius:0 12px 12px 0;font-size:14.5px;font-weight:600;line-height:1.55;color:#344054;word-break:keep-all}
+    @container (max-width:860px){#lpInfo .li-in{grid-template-columns:1fr}#lpInfo .li-card div{grid-template-columns:96px 1fr}}
+  </style>
+  <div class="li-in">
+    <div>
+      <small>PROGRAM</small>
+      <h2 data-lp="programName">공고 한눈에 보기</h2>
+      <p class="li-one" data-lp="oneliner" hidden></p>
+      <div class="li-card"><dl data-lp-program></dl></div>
+    </div>
+    <div>
+      <div data-lp-block="details" hidden><h3>구체적으로 이런 자금입니다</h3><ul class="li-list" data-lp-details></ul></div>
+      <div data-lp-block="howto" hidden><h3>이렇게 진행됩니다</h3><ol class="li-list" data-lp-howto></ol></div>
+      <div data-lp-block="provider" hidden><h3>누가 도와드리나요</h3><p class="li-prov" data-lp="provider"></p></div>
+      <div data-lp-block="evidence" hidden><h3>근거</h3><ul class="li-ev" data-lp-evidence></ul></div>
+    </div>
+  </div>
+</section>
+
+<section id="lpGain" data-lp-live aria-label="핵심 혜택 3가지" data-lp-points-wrap>
+  <style>
+    #lpGain{padding:clamp(64px,8vw,100px) 20px;background:#fff;container-type:inline-size;font-family:Pretendard,"Noto Sans KR",sans-serif;color:#0b1220}
+    #lpGain[hidden]{display:none !important}
+    #lpGain .lg-in{max-width:1180px;margin:0 auto}
+    #lpGain small{color:#0b7a70;font-weight:800;letter-spacing:.14em;font-size:14px}
+    #lpGain h2{margin-top:10px;font-size:clamp(26px,3.4cqi,36px);font-weight:900;letter-spacing:-1px;line-height:1.3;word-break:keep-all}
+    #lpGain .li-points{margin-top:26px;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;list-style:none;padding:0}
+    #lpGain .li-points li{padding:26px 22px;border-radius:22px;background:linear-gradient(150deg,#0b7a70,#13b5a3);color:#fff;font-weight:800;font-size:17px;line-height:1.55;word-break:keep-all}
+    #lpGain .li-points li span{display:grid;place-items:center;width:34px;height:34px;margin-bottom:14px;border-radius:50%;background:#fff;color:#0b7a70;font-weight:900;font-size:15px}
+    @container (max-width:860px){#lpGain .li-points{grid-template-columns:1fr}}
+  </style>
+  <div class="lg-in">
+    <small>BENEFIT</small>
+    <h2>대표님이 얻는 것, 딱 세 가지</h2>
+    <ol class="li-points" data-lp-points></ol>
+  </div>
+</section>
+
 <section id="lpFaq" data-lp-live aria-label="자주 묻는 질문">
   <style>
     #lpFaq{padding:clamp(64px,8vw,100px) 20px;background:#f5f8fb;container-type:inline-size;font-family:Pretendard,"Noto Sans KR",sans-serif;color:#0b1220}
@@ -246,6 +342,23 @@
     <div class="lq-list" data-lp-faq></div>
     <a class="lq-post" href="./fund-info.html" data-lp-post hidden>이 공고 자세히 정리한 글 보기 →</a>
     <div class="lq-foot"><p data-lp="disclaimer">최종 승인 여부 · 한도 · 금리는 각 운용 기관의 심사로 결정됩니다. 오늘의 정책자금은 정부 · 공공기관이 아닌 민간 경영컨설팅 기업입니다.</p><div class="lq-src" data-lp-sources></div></div>
+  </div>
+</section>
+
+<section id="lpSum" data-lp-live aria-label="한 줄 정리" hidden>
+  <style>
+    #lpSum{padding:clamp(56px,7vw,84px) 20px;background:linear-gradient(150deg,#0b7a70,#13b5a3);color:#fff;container-type:inline-size;font-family:Pretendard,"Noto Sans KR",sans-serif;text-align:center}
+    #lpSum[hidden]{display:none !important}
+    #lpSum .ls-in{max-width:860px;margin:0 auto}
+    #lpSum small{color:#bff5ec;font-weight:800;letter-spacing:.14em;font-size:14px}
+    #lpSum p{margin-top:14px;font-size:clamp(21px,3cqi,30px);font-weight:900;line-height:1.45;letter-spacing:-.6px;word-break:keep-all}
+    #lpSum a{margin-top:26px;display:inline-flex;align-items:center;height:60px;padding:0 30px;border-radius:16px;background:#fff;color:#0b7a70;font-weight:900;font-size:18px}
+    #lpSum a::after{content:" →";margin-left:6px}
+  </style>
+  <div class="ls-in">
+    <small>SUMMARY</small>
+    <p data-lp="summary"></p>
+    <a href="#fundForm" data-lp="sumCta">내 조건 무료 확인</a>
   </div>
 </section>
 
@@ -448,7 +561,7 @@
 <script src="./js/site.js?v=20261119"></script>
 <script src="./js/cases.js?v=20261119" defer></script>
 <script src="./js/programs.js?v=20261119" defer></script>
-<script src="./js/landing.js?v=20261204" defer></script>
+<script src="./js/landing.js?v=20261213" defer></script>
 <script src="./js/fund-form.js?v=20261119" defer></script>
 </body>
 </html>

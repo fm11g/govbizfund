@@ -13,6 +13,9 @@
   function esc(s) { return String(s == null ? '' : s).replace(/[&<>"']/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]; }); }
   function $(sel) { return document.querySelector(sel); }
   function set(key, val) { document.querySelectorAll('[data-lp="' + key + '"]').forEach(function (n) { if (val) n.textContent = val; else if (n.tagName === 'P') n.hidden = true; }); }
+  function show(sel) { document.querySelectorAll(sel).forEach(function (n) { n.hidden = false; }); }
+  /** 목록 채우기 — 채웠으면 true */
+  function fill(sel, arr, f) { var n = $(sel); arr = (arr || []).filter(Boolean); if (!n || !arr.length) return false; n.innerHTML = arr.map(f).join(''); return true; }
   function endOf(l) { return l.deadline || l.expiresAt || null; }
   function kst(iso) {
     var d = new Date(Date.parse(iso) + 9 * 3600e3);
@@ -55,7 +58,7 @@
     var fundName = FUND[l.fund] || '정책자금';
     document.title = (l.title || l.headline || '오늘의 정책자금 이벤트') + ' | 오늘의 정책자금';
     var md = document.querySelector('meta[name="description"]'); if (md && l.sub) md.setAttribute('content', l.sub);
-    set('badge', l.badge || l.title);
+    set('badge', (l.sheet && l.sheet.product) || l.badge || l.title);
     var h1 = $('[data-lp="headline"]'); if (h1 && l.headline) h1.textContent = l.headline;
     set('sub', l.sub);
     set('cta', l.cta);
@@ -79,16 +82,54 @@
     if (dl) dl.innerHTML = rows.filter(function (r) { return r[1]; }).map(function (r) {
       var v = /^<(ul|a)[ >]/.test(r[1]) ? r[1] : esc(r[1]); return '<div><dt>' + r[0] + '</dt><dd>' + v + '</dd></div>';
     }).join('');
+    // ── 랜딩 설계 시트(9블록) — 없으면 예전 칸으로 채움 ──
+    var sh = l.sheet || {}, ps = sh.persona || {}, of = sh.offer || {}, po = sh.positioning || {}, ct = sh.content || {};
+    // 7 베네핏 (핵심 혜택 3)
+    var gain = (sh.benefits || []).length ? sh.benefits : (l.points || []);
     var pts = $('[data-lp-points]');
     if (pts) {
-      if ((l.points || []).length) pts.innerHTML = l.points.map(function (t, i) { return '<li><span>' + (i + 1) + '</span>' + esc(t) + '</li>'; }).join('');
-      else $('[data-lp-points-wrap]').hidden = true;
+      if (gain.length) pts.innerHTML = gain.map(function (t, i) { return '<li><span>' + (i + 1) + '</span>' + esc(t) + '</li>'; }).join('');
+      else { var pw = $('[data-lp-points-wrap]'); if (pw) pw.hidden = true; }
     }
 
-    // 혜택 · 절차
-    var bl = $('[data-lp-benefits]'); if (bl) bl.innerHTML = (l.benefits || []).map(function (t) { return '<li>' + esc(t) + '</li>'; }).join('');
+    // 2 · 3 이런 대표님께 (이상적인 고객 · 문제 · 현상 유지)
+    var who = $('#lpWho');
+    if (who && (sh.ideal || (ps.pains || []).length)) {
+      set('ideal', sh.ideal);
+      fill('[data-lp-pains]', ps.pains, function (t) { return '<li>' + esc(t) + '</li>'; });
+      if (ps.status_quo) { set('statusQuo', ps.status_quo); show('[data-lp-sq]'); }
+      who.hidden = false;
+    }
+
+    // 4 오퍼 (가격 · 특전 · 보증 · 한정 · 마감 · CTA) + 진행 절차
+    if (l.sheet) set('title', '신청하면 이렇게 도와드립니다');
+    if (of.price) { set('price', of.price); show('[data-lp="price"]'); }
+    var bonus = (of.bonus || []).length ? of.bonus : (l.benefits || []);
+    var bl = $('[data-lp-benefits]'); if (bl) bl.innerHTML = bonus.map(function (t) { return '<li>' + esc(t) + '</li>'; }).join('');
+    set('offerCta', of.cta || l.cta);
+    [['guarantee', of.guarantee], ['limit', of.limit], ['offerDeadline', of.deadline]].forEach(function (x) {
+      if (x[1]) { set(x[0], x[1]); show('[data-lp-row="' + x[0] + '"]'); }
+    });
     var st = $('[data-lp-steps]'); if (st) st.innerHTML = (l.steps || []).map(function (t) { return '<li>' + esc(t) + '</li>'; }).join('');
-    if (!l.benefit && !(l.steps || []).length) $('#lpBenefit').hidden = true;
+    if (!l.benefit && !of.price && !bonus.length && !(l.steps || []).length) { var lb = $('#lpBenefit'); if (lb) lb.hidden = true; }
+
+    // 5 포지셔닝 (고객의 목소리 · USP) — 실제 사례 카드는 바로 아래 사례 블록
+    var why = $('#lpWhy');
+    if (why && ((po.usp || []).length || (po.voice || []).length)) {
+      if ((po.voice || []).length) { fill('[data-lp-voice]', po.voice, function (t) { return '<li>' + esc(t) + '</li>'; }); show('[data-lp-voice-wrap]'); }
+      fill('[data-lp-usp]', po.usp, function (t) { return '<li>' + esc(t) + '</li>'; });
+      why.hidden = false;
+    }
+
+    // 6 상품 내용 (한마디 · 구체 내용 · 사용법 · 전문성 · 증거)
+    if (ct.oneliner) { set('oneliner', ct.oneliner); show('[data-lp="oneliner"]'); }
+    if (fill('[data-lp-details]', ct.details, function (t) { return '<li>' + esc(t) + '</li>'; })) show('[data-lp-block="details"]');
+    if (fill('[data-lp-howto]', ct.how_to, function (t) { return '<li>' + esc(t) + '</li>'; })) show('[data-lp-block="howto"]');
+    if (ct.provider) { set('provider', ct.provider); show('[data-lp-block="provider"]'); }
+    if (fill('[data-lp-evidence]', ct.evidence, function (t) { return '<li>' + esc(t) + '</li>'; })) show('[data-lp-block="evidence"]');
+
+    // 9 정리 (누가 · 무엇을 해서 · 어떻게 되었나)
+    if (sh.summary && $('#lpSum')) { set('summary', sh.summary); set('sumCta', of.cta || l.cta); $('#lpSum').hidden = false; }
 
     // 사례 — 이 랜딩의 자금 종류
     var fn = $('[data-lp-fund-name]'); if (fn) fn.textContent = fundName;
@@ -97,7 +138,8 @@
     // FAQ · 출처 · 정보글
     var fq = $('[data-lp-faq]');
     if (fq) {
-      if ((l.faq || []).length) fq.innerHTML = l.faq.map(function (x, i) { return '<details' + (i === 0 ? ' open' : '') + '><summary>' + esc(x.q) + '</summary><p>' + esc(x.a) + '</p></details>'; }).join('');
+      var faqs = (l.faq || []).length ? l.faq : (sh.objections || []);
+      if (faqs.length) fq.innerHTML = faqs.map(function (x, i) { return '<details' + (i === 0 ? ' open' : '') + '><summary>' + esc(x.q) + '</summary><p>' + esc(x.a) + '</p></details>'; }).join('');
       else fq.hidden = true;
     }
     var src = $('[data-lp-sources]');
