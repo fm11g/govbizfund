@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "updatedAt": "2026-12-05T07:36:12.373Z",
+  "updatedAt": "2026-12-13T12:46:26.377Z",
   "latest": "261119a1b2",
   "items": {
     "261119a1b2": {
@@ -20,13 +20,31 @@
       "dl": "2026-12-31T14:59:59.000Z"
     },
     "26120510i6": {
-      "title": "구미 제조사, 12월 시설자금 이차보전 접수 12월 7일 마감",
+      "title": "구미시 시설자금 이자지원 2026년 12월, 7일 마감",
       "dest": "./index.html#fundForm",
       "yt": null,
       "ig": null,
       "at": null,
       "lp": "./landing-1.html",
       "dl": "2026-12-07T14:59:59.000Z"
+    },
+    "2612076qk1": {
+      "title": "긴급경영안정자금 2026 신청 5년3회·25억 제한 예외",
+      "dest": "./index.html#fundForm",
+      "yt": null,
+      "ig": null,
+      "at": null,
+      "lp": "./landing-2.html",
+      "dl": "2026-12-31T14:59:59.000Z"
+    },
+    "26121221zz": {
+      "title": "긴급경영안정자금, 우리 회사도 대상일까? 5가지 체크",
+      "dest": "./index.html#fundForm",
+      "yt": null,
+      "ig": null,
+      "at": null,
+      "lp": "./landing-3.html",
+      "dl": "2026-12-31T14:59:59.000Z"
     }
   }
 }
