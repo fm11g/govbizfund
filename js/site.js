@@ -330,7 +330,7 @@
           '<nav class="ft-menu" aria-label="푸터 메뉴">' + cols + '</nav>' +
         '</div>' +
         '<div class="ft-info">' + info + '</div>' +
-        '<p class="ft-notice"><strong>안내</strong> · ' + esc(c.name || CFG.brand || '') + '은(는) 정부·공공기관이 아닌 민간 경영컨설팅 기업입니다. ' +
+        '<p class="ft-notice"><strong>안내</strong> · ' + esc(c.name || CFG.brand || '') + '은(는) 정부·공공기관이 아닌 민간 플랫폼으로, 정책자금이 필요한 사업자와 정책자금 전문 업체를 연결해 드립니다. ' +
           '정책자금의 최종 승인 여부와 한도·금리는 각 운용기관의 심사 결과에 따라 결정되며, 당사는 승인을 보장하지 않습니다. ' +
           '정부기관 사칭, 서류 위조, 승인 대가의 부당한 수수료 요구 등 불법 브로커 행위를 하지 않습니다.</p>' +
         '<div class="ft-bottom">' +
